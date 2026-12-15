@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Surprise ☁️</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;font-family:Georgia,'Times New Roman',serif}body{overflow:hidden;background:#101a35;color:#fff}
+.page{position:fixed;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:24px;overflow:hidden}.page.active{display:flex}
+button{border:0;border-radius:999px;padding:14px 34px;font-size:17px;letter-spacing:.4px;cursor:pointer;color:#1e2945;background:#fff;box-shadow:0 8px 28px #0003;transition:transform .2s}button:active{transform:scale(.95)}
+/* Page 1: midnight sky, moonlight and drifting clouds */
+#page1{background:radial-gradient(circle at 76% 20%,#f3e8c944 0 2%,transparent 16%),linear-gradient(180deg,#071126 0%,#101d3d 55%,#26395f 100%)}
+#page1:before{content:"";position:absolute;width:clamp(90px,15vw,150px);height:clamp(90px,15vw,150px);right:13%;top:11%;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fffdf0,#e9e5d0 58%,#c5c8d7 100%);box-shadow:0 0 35px 12px #e9e7d477,0 0 110px 42px #aabde955}
+#page1:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,#050d20aa 100%);pointer-events:none}
+.cloud{position:absolute;z-index:1;top:28%;left:-45%;width:48vw;height:120px;min-width:280px;border-radius:100px;background:radial-gradient(ellipse at 30% 60%,#c5d4edaa 0 22%,transparent 23%),radial-gradient(ellipse at 50% 45%,#d9e3f5bb 0 30%,transparent 31%),radial-gradient(ellipse at 72% 60%,#aebfdf99 0 24%,transparent 25%);filter:blur(10px);animation:drift 38s linear infinite;opacity:.48}
+.cloud.c2{top:43%;width:38vw;animation-duration:52s;animation-delay:-18s;opacity:.32;transform:scale(.8)}@keyframes drift{from{left:-50%}to{left:110%}}
+.intro{z-index:2;align-self:flex-end;margin-bottom:8vh;text-shadow:0 3px 18px #000}.intro p{font-size:clamp(16px,3vw,21px);letter-spacing:2px}
+/* Page 2: uploaded image is the actual background */
+#page2{background-image:linear-gradient(#07132a55,#07132a66),url('./first-page-image.png');background-position:center;background-size:cover;background-repeat:no-repeat;color:#fff}
+#page2:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#06102722,#06102777);pointer-events:none}
+.content{position:relative;z-index:2;max-width:700px}#page2 h1{font-size:clamp(38px,8vw,68px);font-weight:normal;margin:0 0 34px;text-shadow:0 2px 15px #000}
+#page3{background:linear-gradient(145deg,#17294a,#496a98)}#page3 .content{width:min(92vw,600px);padding:38px 26px;border:1px solid #ffffff55;border-radius:28px;background:#ffffff13;backdrop-filter:blur(10px);box-shadow:0 18px 55px #0003}
+#page3 h2{font-weight:normal;font-size:clamp(27px,6vw,42px);margin:0 0 30px}.advice{font-family:Arial,sans-serif;text-align:left;font-size:clamp(17px,4vw,21px);line-height:1.5;margin:18px auto;max-width:470px}.advice div{margin:17px 0}#page3 button{margin-top:20px}
+#page4{background:radial-gradient(circle at 50% 40%,#ffe8f0,#f1cbdc 65%,#d8b8d2);color:#573b57}#page4 .content{display:flex;flex-direction:column;align-items:center;gap:22px}#page4 h2{font-size:clamp(30px,7vw,48px);font-weight:normal;margin:0}
+#potato{font-family:system-ui,sans-serif;font-size:clamp(90px,22vw,150px);line-height:1;transform:scale(1);transform-origin:center;transition:transform .4s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 12px 12px #7b526333);user-select:none;pointer-events:none;position:relative;z-index:4}
+#leave{background:#fff;color:#65465e;position:relative;z-index:6}#page4.filling #potato{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) scale(8);transition:transform .7s ease}#page4.filling .content>*:not(#potato){opacity:0;transition:opacity .2s}
+@media(max-width:600px){#page2{background-position:52% center}.cloud{height:70px}.intro{margin-bottom:7vh}}
+</style></head><body>
+<section class="page active" id="page1"><div class="cloud"></div><div class="cloud c2"></div><div class="intro"><p>A LITTLE SOMETHING FOR YOU ☁️</p><button onclick="showPage(2)">Continue</button></div></section>
+<section class="page" id="page2"><div class="content"><h1>Are you ready?</h1><button onclick="showPage(3)">I'm ready ✨</button></div></section>
+<section class="page" id="page3"><div class="content"><h2>A Few Little Reminders ☁️</h2><div class="advice"><div>1. Don't eat too much sugar. 👾</div><div>2. Drink enough water.💦</div><div>3. Get enough sleep. Naileee 🧹</div></div><button onclick="showPage(4)">Next →</button></div></section>
+<section class="page" id="page4"><div class="content"><h2>Okay, Byeee! 🎀</h2><div id="potato" aria-label="sweet potato">🍠</div><button id="leave" onclick="growPotato()">Leave</button></div></section>
+<script>
+function showPage(n){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('page'+n).classList.add('active')}
+let clicks=0;function growPotato(){clicks++;const potato=document.getElementById('potato');if(clicks>=6){document.getElementById('page4').classList.add('filling');document.getElementById('leave').disabled=true;setTimeout(()=>{window.location.href='https://www.google.com/'},1000)}else{potato.style.transform=`scale(${1+clicks*.48})`}}
+</script></body></html>
